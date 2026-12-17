@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'YOUR_DOCKERHUB_USERNAME/area-calculator'
+       DOCKER_IMAGE = 'thanya26/area-calculator'
     }
 
     stages {
