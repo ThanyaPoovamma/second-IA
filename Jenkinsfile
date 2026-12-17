@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -7,7 +8,7 @@ pipeline {
     }
 
     environment {
-       DOCKER_IMAGE = 'thanya26/area-calculator'
+        DOCKER_IMAGE = 'thanya26/area-calculator'
     }
 
     stages {
@@ -30,11 +31,6 @@ pipeline {
             post {
                 always {
                     junit 'target/surefire-reports/*.xml'
-                }
-            }
-        }
-
-        
                 }
             }
         }
@@ -64,7 +60,7 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed: Maven build, tests, SonarQube analysis and Docker Hub push succeeded.'
+            echo 'Pipeline completed: Maven build, tests and Docker Hub push succeeded.'
         }
         failure {
             echo 'Pipeline failed. Check the stage logs and fix the reported error.'
