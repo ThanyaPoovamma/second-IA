@@ -12,6 +12,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -31,6 +32,21 @@ pipeline {
             post {
                 always {
                     junit 'target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    withCredentials([
+                        string(
+                            credentialsId: 'SONAR_TOKEN',
+                            variable: 'SONAR_TOKEN'
+                        )
+                    ]) {
+                        bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=second-ia -Dsonar.projectName=Second-IA -Dsonar.token=%SONAR_TOKEN%'
+                    }
                 }
             }
         }
@@ -60,7 +76,7 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed: Maven build, tests and Docker Hub push succeeded.'
+            echo 'Pipeline completed: Maven build, tests, SonarQube analysis and Docker Hub push succeeded.'
         }
         failure {
             echo 'Pipeline failed. Check the stage logs and fix the reported error.'
