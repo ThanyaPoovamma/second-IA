@@ -45,7 +45,7 @@ pipeline {
                             variable: 'SONAR_TOKEN'
                         )
                     ]) {
-                        bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=second-ia -Dsonar.projectName=Second-IA -Dsonar.token=%SONAR_TOKEN%'
+                        bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=Second-IA -Dsonar.projectName=Second-IA -Dsonar.token=%SONAR_TOKEN%'
                     }
                 }
             }
@@ -76,10 +76,12 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed: Maven build, tests, SonarQube analysis and Docker Hub push succeeded.'
+            echo 'Pipeline completed successfully!'
+            echo 'Maven build, JUnit tests, SonarQube analysis and Docker Hub push completed.'
         }
+
         failure {
-            echo 'Pipeline failed. Check the stage logs and fix the reported error.'
+            echo 'Pipeline failed. Check the Console Output for errors.'
         }
     }
 }
